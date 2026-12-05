@@ -145,12 +145,7 @@ export default function PharmacyFaqAndContactComponent() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-    alert("Thank you! We will get back to you soon.");
-    setFormData({ name: "", email: "", phone: "", message: "" });
-  };
+  const [demoNotice, setDemoNotice] = useState(false);
 
   return (
     <div className="bg-white">
@@ -229,8 +224,8 @@ export default function PharmacyFaqAndContactComponent() {
           </div>
 
           {/* Stats Section */}
-          <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-green-600 rounded-3xl p-10 shadow-2xl animate-fade-in">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+          <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-green-600 rounded-3xl p-4 sm:p-10 shadow-2xl animate-fade-in">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-8 text-center text-white">
               {stats.map((stat, idx) => (
                 <div
                   data-aos="zoom-out-left"
@@ -239,7 +234,7 @@ export default function PharmacyFaqAndContactComponent() {
                   className="transform hover:scale-110 transition-transform"
                 >
                   <stat.icon className="w-12 h-12 mx-auto mb-3 opacity-90" />
-                  <div className="text-4xl font-bold mb-2">{stat.number}</div>
+                  <div className="text-2xl sm:text-4xl font-bold mb-2">{stat.number}</div>
                   <div className="text-blue-100 text-sm font-medium">
                     {stat.label}
                   </div>
@@ -265,7 +260,7 @@ export default function PharmacyFaqAndContactComponent() {
 
           <div className="grid md:grid-cols-2 gap-8">
             <div
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition group"
+              className="bg-white rounded-2xl p-4 sm:p-8 shadow-lg hover:shadow-xl transition group"
               data-aos="fade-right"
             >
               <div className="flex items-start gap-4">
@@ -286,7 +281,7 @@ export default function PharmacyFaqAndContactComponent() {
             </div>
 
             <div
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition group"
+              className="bg-white rounded-2xl p-4 sm:p-8 shadow-lg hover:shadow-xl transition group"
               data-aos="fade-left"
             >
               <div className="flex items-start gap-4">
@@ -307,7 +302,7 @@ export default function PharmacyFaqAndContactComponent() {
             </div>
 
             <div
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition group"
+              className="bg-white rounded-2xl p-4 sm:p-8 shadow-lg hover:shadow-xl transition group"
               data-aos="fade-right"
             >
               <div className="flex items-start gap-4">
@@ -328,7 +323,7 @@ export default function PharmacyFaqAndContactComponent() {
             </div>
 
             <div
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition group"
+              className="bg-white rounded-2xl p-4 sm:p-8 shadow-lg hover:shadow-xl transition group"
               data-aos="fade-left"
             >
               <div className="flex items-start gap-4">
@@ -376,8 +371,11 @@ export default function PharmacyFaqAndContactComponent() {
                 style={{ animationDelay: `${idx * 0.05}s` }}
               >
                 <button
+                  type="button"
                   onClick={() => toggleFaq(idx)}
-                  className="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-gray-50 transition"
+                  aria-expanded={openFaq === idx}
+                  aria-controls={`pharmacy-faq-${idx}`}
+                  className="w-full px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-between text-left hover:bg-gray-50 transition"
                 >
                   <span className="text-lg font-semibold text-gray-900 pr-4">
                     {faq.question}
@@ -395,11 +393,10 @@ export default function PharmacyFaqAndContactComponent() {
                   </div>
                 </button>
                 <div
-                  className={`overflow-hidden transition-all duration-300 ${
-                    openFaq === idx ? "max-h-96" : "max-h-0"
-                  }`}
+                  id={`pharmacy-faq-${idx}`}
+                  hidden={openFaq !== idx}
                 >
-                  <div className="px-8 pb-6 pt-2 text-gray-600 leading-relaxed">
+                  <div className="px-4 sm:px-8 pb-6 pt-2 text-gray-600 leading-relaxed">
                     {faq.answer}
                   </div>
                 </div>
@@ -424,7 +421,7 @@ export default function PharmacyFaqAndContactComponent() {
           <div className="grid lg:grid-cols-3 gap-8 mb-12">
             {/* Contact Cards */}
             <div
-              className="bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl p-8 text-white shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2 animate-fade-in"
+              className="bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl min-w-0 p-4 sm:p-8 text-white shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2 animate-fade-in"
               data-aos="zoom-in-left"
               data-aos-delay="100"
             >
@@ -437,14 +434,14 @@ export default function PharmacyFaqAndContactComponent() {
               </p>
               <a
                 href="tel:+919353247743"
-                className="text-white font-semibold text-lg hover:underline"
+                className="text-white font-semibold text-base sm:text-lg break-all hover:underline"
               >
                 +91 93532 47743
               </a>
             </div>
 
             <div
-              className="bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl p-8 text-white shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2 animate-fade-in"
+              className="bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl min-w-0 p-4 sm:p-8 text-white shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2 animate-fade-in"
               data-aos="zoom-in-up"
               data-aos-delay="100"
             >
@@ -457,14 +454,14 @@ export default function PharmacyFaqAndContactComponent() {
               </p>
               <a
                 href="mailto:support@medease.com"
-                className="text-white font-semibold text-lg hover:underline"
+                className="text-white font-semibold text-base sm:text-lg break-all hover:underline"
               >
                 support@medease.com
               </a>
             </div>
 
             <div
-              className="bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl p-8 text-white shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2 animate-fade-in"
+              className="bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl min-w-0 p-4 sm:p-8 text-white shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2 animate-fade-in"
               data-aos="zoom-in-right"
               data-aos-delay="100"
             >
@@ -473,7 +470,7 @@ export default function PharmacyFaqAndContactComponent() {
               </div>
               <h3 className="text-2xl font-bold mb-2">Live Chat</h3>
               <p className="text-purple-100 mb-4">Chat with our support team</p>
-              <button className="text-white font-semibold text-lg hover:underline">
+              <button className="text-white font-semibold text-base sm:text-lg break-all hover:underline">
                 Start Chat →
               </button>
             </div>
@@ -481,21 +478,22 @@ export default function PharmacyFaqAndContactComponent() {
 
           {/* Contact Form */}
           <div
-            className="max-w-3xl mx-auto bg-gradient-to-br from-gray-50 to-blue-50 rounded-3xl p-8 md:p-12 shadow-2xl"
+            className="max-w-3xl mx-auto bg-gradient-to-br from-gray-50 to-blue-50 rounded-3xl p-4 sm:p-8 md:p-12 shadow-2xl"
             data-aos="fade-up"
           >
             <h3 className="text-3xl font-bold text-gray-900 mb-6 text-center">
-              Send Us a Message
+              Try the contact form
             </h3>
+            <p className="mb-5 text-center text-sm text-gray-600">Demo only. Do not enter personal or health information.</p>
             <div className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="demo-name" className="block text-sm font-semibold text-gray-700 mb-2">
                     Your Name
                   </label>
                   <input
                     type="text"
-                    name="name"
+                    id="demo-name" name="name"
                     value={formData.name}
                     onChange={handleInputChange}
                     placeholder="John Doe"
@@ -503,12 +501,12 @@ export default function PharmacyFaqAndContactComponent() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="demo-email" className="block text-sm font-semibold text-gray-700 mb-2">
                     Email Address
                   </label>
                   <input
                     type="email"
-                    name="email"
+                    id="demo-email" name="email"
                     value={formData.email}
                     onChange={handleInputChange}
                     placeholder="john@example.com"
@@ -517,12 +515,12 @@ export default function PharmacyFaqAndContactComponent() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor="demo-phone" className="block text-sm font-semibold text-gray-700 mb-2">
                   Phone Number
                 </label>
                 <input
                   type="tel"
-                  name="phone"
+                  id="demo-phone" name="phone"
                   value={formData.phone}
                   onChange={handleInputChange}
                   placeholder="+91 98765 43210"
@@ -530,11 +528,11 @@ export default function PharmacyFaqAndContactComponent() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor="demo-message" className="block text-sm font-semibold text-gray-700 mb-2">
                   Your Message
                 </label>
                 <textarea
-                  name="message"
+                  id="demo-message" name="message"
                   value={formData.message}
                   onChange={handleInputChange}
                   rows={5}
@@ -543,20 +541,20 @@ export default function PharmacyFaqAndContactComponent() {
                 ></textarea>
               </div>
               <button
-                onClick={(e: any) => {
-                  handleSubmit(e);
-                }}
+                type="button"
+                onClick={() => { setDemoNotice(true); setFormData({ name: "", email: "", phone: "", message: "" }); }}
                 className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition transform hover:scale-105 flex items-center justify-center gap-2"
               >
                 <Send className="w-5 h-5" />
-                Send Message
+                Preview submission
               </button>
+              {demoNotice && <p role="status" className="text-center text-sm font-semibold text-gray-700">Demo only. Nothing was sent.</p>}
             </div>
           </div>
 
           {/* Location Map Placeholder */}
           <div
-            className="mt-12 bg-gradient-to-br from-blue-100 to-purple-100 rounded-3xl p-12 text-center"
+            className="mt-12 bg-gradient-to-br from-blue-100 to-purple-100 rounded-3xl p-5 sm:p-12 text-center"
             data-aos="zoom-in"
           >
             <MapPinned className="w-16 h-16 text-blue-600 mx-auto mb-4" />

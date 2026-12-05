@@ -147,7 +147,7 @@ export default function PharmacyFooter() {
 
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8">
           {footerSections.map((section, idx) => (
             <div
               key={section.title}
@@ -181,10 +181,10 @@ export default function PharmacyFooter() {
       {/* Bottom Section */}
       <div className="bg-white border-t border-gray-200" data-aos="fade-up">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="grid md:grid-cols-3 gap-8 items-center">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 items-center">
             {/* Logo Section */}
             <div
-              className="flex justify-center md:justify-start"
+              className="flex justify-center lg:justify-start"
               data-aos="fade-left"
             >
               <div className="group cursor-pointer">
@@ -209,7 +209,7 @@ export default function PharmacyFooter() {
               <h4 className="text-sm font-bold text-gray-900 mb-3">
                 Get MediCare Plus App on
               </h4>
-              <div className="flex gap-3 justify-center">
+              <div className="flex flex-wrap gap-3 justify-center">
                 <a href="/" className="transform hover:scale-105 transition">
                   <div className="bg-black rounded-lg px-4 py-2 flex items-center gap-2 hover:bg-gray-800 transition">
                     <svg
@@ -250,11 +250,11 @@ export default function PharmacyFooter() {
             </div>
 
             {/* Social Media Section */}
-            <div className="text-center md:text-right">
+            <div className="text-center lg:text-right">
               <h4 className="text-sm font-bold text-gray-900 mb-3">
                 Find us on
               </h4>
-              <div className="flex gap-3 justify-center md:justify-end">
+              <div className="flex flex-wrap gap-3 justify-center md:justify-end">
                 <a
                   href="/"
                   className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition transform hover:scale-110 shadow-lg"

@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Assay Pharmacy",
-  description: "Assay Pharmacy",
+  title: "MediCare Plus | Pharmacy UI Demo",
+  description: "MediCare Plus | Pharmacy UI Demo",
 };
 
 export default function RootLayout({

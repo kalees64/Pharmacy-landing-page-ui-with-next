@@ -108,8 +108,8 @@ export default function PharmacyServiceComponent() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-12">
       {/* Quick Services Section */}
-      <div className="bg-gradient-to-r from-gray-50 to-white rounded-2xl p-6 shadow-sm">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="bg-gradient-to-r from-gray-50 to-white rounded-2xl p-3 sm:p-6 shadow-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
           {quickServices.map((service, idx) => (
             <div
               data-aos="fade-left"
@@ -146,13 +146,13 @@ export default function PharmacyServiceComponent() {
         <h2 className="text-3xl font-bold text-gray-900 mb-6">
           Browse by Health Conditions
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-4">
           {healthConditions.map((condition, idx) => (
             <div
               data-aos="fade-down"
               data-aos-delay={`${idx * 100}`}
               key={condition.title}
-              className={`${condition.bgColor} rounded-xl p-6 hover:shadow-xl transition-all duration-300 cursor-pointer group border border-gray-100 hover:border-teal-300 hover:-translate-y-1`}
+              className={`${condition.bgColor} rounded-xl p-3 sm:p-6 hover:shadow-xl transition-all duration-300 cursor-pointer group border border-gray-100 hover:border-teal-300 hover:-translate-y-1`}
             >
               <div className="flex flex-col items-center text-center space-y-4">
                 <div className="bg-white p-4 rounded-full shadow-md group-hover:scale-110 transition-transform duration-300">

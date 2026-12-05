@@ -62,7 +62,7 @@ export default function PharmacyDealsComponent() {
       >
         <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent opacity-60"></div>
 
-        <div className="relative flex items-center justify-between p-8 md:p-12">
+        <div className="relative flex flex-wrap items-center justify-between gap-3 gap-6 p-5 sm:p-8 lg:p-12">
           <div className="flex-1">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
               Save Up to 25% on Your Medicine Spends
@@ -78,7 +78,7 @@ export default function PharmacyDealsComponent() {
             </button>
           </div>
 
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-4">
             <div className="relative">
               <div className="w-48 h-64 bg-gradient-to-br from-orange-500 via-red-500 to-pink-600 rounded-2xl shadow-2xl transform rotate-6">
                 <div className="absolute inset-4 bg-black rounded-xl flex items-center justify-center">
@@ -108,7 +108,7 @@ export default function PharmacyDealsComponent() {
 
       {/* Deals Grid */}
       <div className="relative">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2 sm:gap-4">
           {deals.map((deal, idx) => (
             <div
               data-aos="flip-up"
@@ -116,7 +116,7 @@ export default function PharmacyDealsComponent() {
               key={deal.name}
               className="bg-white rounded-xl border border-gray-200 hover:shadow-xl transition group"
             >
-              <div className="p-4">
+              <div className="p-2 sm:p-4">
                 {/* Badge */}
                 <div
                   className={`inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 ${
@@ -129,8 +129,8 @@ export default function PharmacyDealsComponent() {
                 </div>
 
                 {/* Product Image */}
-                <div className="bg-gray-50 rounded-lg p-6 mb-4 flex items-center justify-center group-hover:bg-gray-100 transition">
-                  <div className="text-6xl">{deal.image}</div>
+                <div className="bg-gray-50 rounded-lg p-3 sm:p-6 mb-4 flex items-center justify-center group-hover:bg-gray-100 transition">
+                  <div className="text-4xl sm:text-6xl">{deal.image}</div>
                 </div>
 
                 {/* Product Name */}
@@ -141,7 +141,7 @@ export default function PharmacyDealsComponent() {
                 {/* Price Section */}
                 <div className="mb-4">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xl font-bold text-gray-900">
+                    <span className="text-base sm:text-xl font-bold text-gray-900">
                       ₹{deal.currentPrice}
                     </span>
                     <span className="text-sm text-gray-400 line-through">

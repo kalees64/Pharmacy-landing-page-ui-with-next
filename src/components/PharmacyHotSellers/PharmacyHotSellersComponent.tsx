@@ -131,7 +131,7 @@ export default function PharmacyHotSellersComponent() {
 
         {/* Price Section */}
         <div className="mb-3 sm:mb-4">
-          <div className="flex items-baseline gap-1 sm:gap-2 mb-1">
+          <div className="flex flex-wrap items-baseline gap-1 sm:gap-2 mb-1">
             <span className="text-lg sm:text-xl font-bold text-gray-900">
               ₹{product.currentPrice}
             </span>
@@ -157,7 +157,7 @@ export default function PharmacyHotSellersComponent() {
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
         {/* Minimum 50 Percent Off Section */}
         <div className="mb-8 sm:mb-12">
-          <div className="mb-4 sm:mb-6 flex items-center justify-between gap-2">
+          <div className="mb-4 sm:mb-6 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-lg sm:text-2xl font-bold text-gray-900">
               Minimum 50 Percent Off
             </h3>
@@ -177,7 +177,7 @@ export default function PharmacyHotSellersComponent() {
 
         {/* Hot Sellers Section */}
         <div>
-          <div className="mb-4 sm:mb-6 flex items-center justify-between gap-2">
+          <div className="mb-4 sm:mb-6 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-lg sm:text-2xl font-bold text-gray-900">
               Hot Sellers
             </h3>

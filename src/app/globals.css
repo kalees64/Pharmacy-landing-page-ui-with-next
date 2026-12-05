@@ -63,3 +63,16 @@ a,
 i {
   cursor: pointer;
 }
+
+:where(button, a, input, textarea):focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 3px;
+}
+
+/* Keep entry fades without moving hidden elements outside the viewport. */
+[data-aos].aos-init:not(.aos-animate) { transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  [data-aos] { opacity: 1 !important; transform: none !important; }
+}

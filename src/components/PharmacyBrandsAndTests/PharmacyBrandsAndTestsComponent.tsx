@@ -66,9 +66,9 @@ export default function PharmacyBrandsAndTestsComponent() {
                 key={brand.name}
                 className="bg-white rounded-xl border-2 border-gray-200 hover:border-teal-500 hover:shadow-lg transition cursor-pointer group"
               >
-                <div className="p-3 sm:p-4 flex flex-col items-center">
+                <div className="p-2 sm:p-4 flex flex-col items-center">
                   <div
-                    className={`${brand.color} w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center mb-2 sm:mb-4 text-3xl sm:text-4xl group-hover:scale-110 transition`}
+                    className={`${brand.color} w-12 h-12 sm:w-20 sm:h-20 rounded-full flex items-center justify-center mb-2 sm:mb-4 text-3xl sm:text-4xl group-hover:scale-110 transition`}
                   >
                     {brand.icon}
                   </div>
@@ -109,7 +109,7 @@ export default function PharmacyBrandsAndTestsComponent() {
             />
           </div>
 
-          <div className="relative flex flex-col lg:flex-row items-center justify-between p-6 sm:p-10 gap-6">
+          <div className="relative flex flex-col lg:flex-row items-center justify-between p-4 sm:p-10 gap-6">
             <div className="flex-1 z-10">
               <div className="inline-block bg-white bg-opacity-20 backdrop-blur-sm px-3 sm:px-4 py-2 rounded-full text-orange-400 text-xs sm:text-sm font-semibold mb-3 sm:mb-4 animate-fade-in">
                 ✨ AI-Powered Health Assistant
@@ -125,7 +125,7 @@ export default function PharmacyBrandsAndTestsComponent() {
                 Available 24/7 for your health queries.
               </p>
               <button
-                className="bg-white hover:bg-gray-100 text-orange-600 font-bold px-6 sm:px-10 py-3 sm:py-4 rounded-full transition transform hover:scale-105 hover:shadow-2xl flex items-center gap-2 sm:gap-3 group animate-slide-up text-sm sm:text-base"
+                className="bg-white hover:bg-gray-100 text-orange-600 font-bold px-6 sm:px-10 py-3 sm:py-4 rounded-full transition transform hover:scale-105 hover:shadow-2xl flex flex-wrap items-center gap-2 sm:gap-3 group animate-slide-up text-sm sm:text-base"
                 style={{ animationDelay: "0.4s" }}
               >
                 <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 group-hover:rotate-12 transition" />

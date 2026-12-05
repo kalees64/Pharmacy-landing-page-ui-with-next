@@ -173,12 +173,12 @@ export default function PharmacyHeader() {
 
   return (
     <header
-      className="w-full bg-white shadow-md sticky top-0 z-50 relative"
+      className="w-full bg-white shadow-md relative z-50"
       data-aos="fade-down"
     >
       {/* Layer 1: Top Bar */}
       <div className="bg-gradient-to-r from-teal-600 to-teal-500 text-white">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
           {/* Logo */}
           <div className="flex items-center space-x-2">
             <div className="bg-white rounded-lg p-1.5">
@@ -191,12 +191,12 @@ export default function PharmacyHeader() {
               </svg>
             </div>
             <div>
-              <h1 className="text-xl font-bold">MediCare Plus</h1>
+              <h1 className="text-lg sm:text-xl font-bold leading-tight">MediCare Plus</h1>
               <p className="text-xs opacity-90">Your Health Partner</p>
             </div>
 
             {/* Location */}
-            <div className="hidden md:flex items-center space-x-2 cursor-pointer hover:bg-teal-700 px-3 py-2 rounded-lg transition-colors">
+            <div className="hidden lg:flex items-center space-x-2 cursor-pointer hover:bg-teal-700 px-3 py-2 rounded-lg transition-colors">
               <MapPin className="w-5 h-5" />
               <div>
                 <p className="text-xs opacity-90">Delivery Address</p>
@@ -208,19 +208,23 @@ export default function PharmacyHeader() {
           </div>
 
           {/* Right Icons */}
-          <div className="flex items-center space-x-4">
-            <button className="relative hover:bg-teal-700 p-2 rounded-lg transition-colors">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+            <button className="relative min-h-11 min-w-11 hover:bg-teal-700 p-2 rounded-lg transition-colors">
               <ShoppingCart className="w-6 h-6" />
               <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
                 2
               </span>
             </button>
-            <button className="hidden md:flex items-center space-x-2 bg-white text-teal-600 px-4 py-2 rounded-lg font-semibold hover:bg-teal-50 transition-colors">
+            <button className="hidden lg:flex items-center space-x-2 bg-white text-teal-600 px-4 py-2 rounded-lg font-semibold hover:bg-teal-50 transition-colors">
               <User className="w-5 h-5" />
               <span>Login</span>
             </button>
             <button
-              className="md:hidden p-2"
+              type="button"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls={mobileMenuOpen ? "pharmacy-mobile-menu" : undefined}
+              className="lg:hidden min-h-11 min-w-11 p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? (
@@ -236,7 +240,7 @@ export default function PharmacyHeader() {
       {/* Layer 2: Main Navigation */}
       <nav className="bg-white border-b border-gray-200">
         <div className=" w-full mx-auto px-4 flex justify-center">
-          <ul className="hidden md:flex items-center space-x-1">
+          <ul className="hidden lg:flex flex-wrap items-center justify-center gap-x-1">
             {[
               { name: "Buy Medicines", badge: null },
               { name: "Find Doctors", badge: null },
@@ -264,10 +268,12 @@ export default function PharmacyHeader() {
       {/* Layer 3: Sub Navigation */}
       <div className="bg-teal-700 text-white">
         <div className="w-full mx-auto px-4">
-          <div className="hidden md:flex items-center justify-center space-x-1 overflow-x-auto">
+          <div className="hidden lg:flex flex-wrap items-center justify-center gap-x-1">
             {menuItems.map((item) => (
               <div key={item.key} className="">
                 <button
+                  onClick={() => setActiveDropdown(activeDropdown === item.key ? null : item.key)}
+                  onKeyDown={(event) => { if (event.key === "Escape") setActiveDropdown(null); }}
                   onMouseEnter={() => {
                     clearTimeout(timeoutId);
                     setActiveDropdown(item.key);
@@ -298,10 +304,10 @@ export default function PharmacyHeader() {
                         200
                       );
                     }}
-                    className={`absolute top-full left-0 bg-white shadow-2xl rounded-b-lg min-w-[800px] p-6 text-gray-800 transition-all duration-200 transform ${
+                    className={`absolute top-full inset-x-4 mx-auto max-w-6xl bg-white shadow-2xl rounded-b-lg p-6 text-gray-800 transition-all duration-200 transform ${
                       activeDropdown === item.key
                         ? "opacity-100 translate-y-0 z-50"
-                        : "opacity-0 -translate-y-2 pointer-events-none"
+                        : "invisible opacity-0 -translate-y-2 pointer-events-none"
                     }`}
                   >
                     <div className="grid grid-cols-5 gap-6">
@@ -335,7 +341,7 @@ export default function PharmacyHeader() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-200 max-h-screen overflow-y-auto">
+        <div id="pharmacy-mobile-menu" className="lg:hidden bg-white border-t border-gray-200 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain">
           <div className="p-4 space-y-2">
             <div className="flex items-center space-x-2 p-3 bg-teal-50 rounded-lg mb-4">
               <MapPin className="w-5 h-5 text-teal-600" />

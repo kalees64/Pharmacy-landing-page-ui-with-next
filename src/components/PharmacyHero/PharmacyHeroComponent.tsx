@@ -4,6 +4,7 @@ import { Search, Pill, Clock, Truck, Shield, Star } from "lucide-react";
 
 export default function PharmacyHeroComponent() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchNotice, setSearchNotice] = useState(false);
 
   const features = [
     {
@@ -27,24 +28,23 @@ export default function PharmacyHeroComponent() {
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("Searching for:", searchQuery);
+    setSearchNotice(true);
   };
 
   return (
     <div
-      className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50"
+      className="bg-gradient-to-br from-blue-50 via-white to-green-50"
       data-aos="fade-up"
     >
       {/* Top Banner */}
       <div className="bg-gradient-to-r from-blue-600 to-green-600 text-white py-2 px-4 text-center text-sm">
         <span className="font-medium">
-          🎉 Grand Opening Sale: Get 25% OFF on your first order! Use code:
-          WELCOME25
+          Demo only. Ordering and live support are not available.
         </span>
       </div>
 
       {/* Main Hero Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-12 lg:pb-20">
         {/* Hero Content */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-6">
@@ -53,7 +53,7 @@ export default function PharmacyHeroComponent() {
             </div>
           </div>
 
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-4">
             Your Trusted{" "}
             <span className="bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">
               Health Partner
@@ -69,23 +69,25 @@ export default function PharmacyHeroComponent() {
           <form onSubmit={handleSearch} className="max-w-3xl mx-auto mb-8">
             <div className="relative group">
               <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-green-600 rounded-2xl blur opacity-20 group-hover:opacity-30 transition"></div>
-              <div className="relative flex items-center bg-white rounded-2xl shadow-xl border-2 border-gray-100 hover:border-blue-300 transition">
-                <Search className="w-6 h-6 text-gray-400 ml-6" />
+              <div className="relative flex flex-wrap items-center bg-white rounded-2xl shadow-xl border-2 border-gray-100 hover:border-blue-300 transition">
+                <Search className="w-5 h-5 shrink-0 text-gray-400 ml-3 sm:ml-6" />
                 <input
-                  type="text"
+                  type="search"
+                  aria-label="Search the demo"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search for medicines, health products, or ask anything..."
-                  className="flex-1 px-4 py-5 text-lg outline-none rounded-2xl"
+                  placeholder="Search health products"
+                  className="flex-1 min-w-0 px-2 sm:px-4 py-3 sm:py-5 text-base sm:text-lg outline-none rounded-2xl"
                 />
                 <button
                   type="submit"
-                  className="bg-gradient-to-r from-blue-600 to-green-600 text-white px-8 py-4 m-1 rounded-xl font-semibold hover:shadow-lg transition transform hover:scale-105"
+                  className="bg-gradient-to-r from-blue-600 to-green-600 text-white px-3 sm:px-8 py-2.5 sm:py-4 m-1 shrink-0 rounded-xl font-semibold hover:shadow-lg transition transform hover:scale-105"
                 >
                   Search
                 </button>
               </div>
             </div>
+          {searchNotice && <p role="status" className="mt-3 text-sm text-gray-700">Search is a preview only. Nothing was submitted.</p>}
           </form>
 
           {/* Quick Categories */}
@@ -104,7 +106,7 @@ export default function PharmacyHeroComponent() {
         </div>
 
         {/* Feature Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {features.map((feature, idx) => (
             <div
               data-aos="zoom-in--up"
@@ -122,24 +124,24 @@ export default function PharmacyHeroComponent() {
 
         {/* Stats Section */}
         <div
-          className="bg-gradient-to-r from-blue-600 to-green-600 rounded-3xl p-8 shadow-2xl"
+          className="bg-gradient-to-r from-blue-600 to-green-600 rounded-3xl p-4 sm:p-8 shadow-2xl"
           data-aos="flip-down"
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
             <div>
-              <div className="text-4xl font-bold mb-2">50,000+</div>
+              <div className="text-2xl sm:text-4xl font-bold mb-2">50,000+</div>
               <div className="text-blue-100 text-sm">Medicines Available</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">5M+</div>
+              <div className="text-2xl sm:text-4xl font-bold mb-2">5M+</div>
               <div className="text-blue-100 text-sm">Happy Customers</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">24/7</div>
+              <div className="text-2xl sm:text-4xl font-bold mb-2">24/7</div>
               <div className="text-blue-100 text-sm">Customer Support</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">500+</div>
+              <div className="text-2xl sm:text-4xl font-bold mb-2">500+</div>
               <div className="text-blue-100 text-sm">Cities Covered</div>
             </div>
           </div>
